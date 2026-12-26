@@ -953,10 +953,9 @@ final class CarConverter {
                     if (!dup) all.add(m, o, 80);
                 }
             }
-            if (x != base && !x.mark.isEmpty()) moved = true;
-            x.mark.clear();
+            // markers stay on their own solid: GetEmitterPositions searches the car's part models (BODY), not BASE
         }
-        if (all.n > 0) base.mark.add(all.bytes());
+        // (was: markers moved to base, exhaust/NOS effects never found them)
         return moved;
     }
 
@@ -3188,6 +3187,7 @@ final class CarConverter {
         List<String> names = new ArrayList<>();
         for (Solid s : readBuiltSolids(Files.readAllBytes(k.geometry.toPath()))) {
             names.add(s.name);
+            if (s.name.contains("BODY")) log.accept("diag body " + s.name + " v" + s.verts + " t" + s.tris + " g" + s.ngroups + " tex" + s.tex.length + " sha" + s.sha.length);
             if (!s.name.contains("TIRE")) continue;
             float[] lo = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE}, hi = {-Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
             for (double[] t : solidTriangles(s))
