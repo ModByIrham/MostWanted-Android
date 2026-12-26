@@ -3053,7 +3053,7 @@ final class CarConverter {
         reduceLods(solids, log);
         mergeAttachments(solids, log);
         mergeStaticParts(solids, log);
-        moveMarkersToBase(solids);
+        moveMarkersToBase(solids, log);
         fixBrakeLights(solids);
         fillWheelLods(solids, log);
         // tightenWheelBounds(solids, log); // off: culler hook handles disappearing wheels, tight bounds made tires huge
