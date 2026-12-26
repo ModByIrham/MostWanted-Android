@@ -955,7 +955,14 @@ final class CarConverter {
             }
             // markers stay on their own solid: GetEmitterPositions searches the car's part models (BODY), not BASE
         }
-        // (was: markers moved to base, exhaust/NOS effects never found them)
+        // markers often sit on BODY_B only, but the game searches the top LOD model (BODY_A):
+        // copy them to every BODY LOD that has none, so exhaust/NOS effects find them
+        if (all.n > 0) for (Solid x : solids)
+            if (x.name.matches(".*_BODY_[A-E]") && x.mark.isEmpty()) {
+                x.mark.add(all.bytes());
+                moved = true;
+                log.accept("marker copy to " + x.name);
+            }
         return moved;
     }
 
@@ -3188,6 +3195,13 @@ final class CarConverter {
         for (Solid s : readBuiltSolids(Files.readAllBytes(k.geometry.toPath()))) {
             names.add(s.name);
             if (s.name.contains("BODY")) log.accept("diag body " + s.name + " v" + s.verts + " t" + s.tris + " g" + s.ngroups + " tex" + s.tex.length + " sha" + s.sha.length);
+            if (s.name.endsWith("KIT00_BODY_A") && s.groups != null)
+                for (int g = 0; g < s.ngroups; g++) {
+                    int rec = g * 96, ti = i32(s.groups, rec + 0x24) & 255, si = i32(s.groups, rec + 0x40) & 255;
+                    log.accept("diag grp " + g + " tris" + u16(s.groups, rec + 0x20)
+                        + " tex" + ti + "=" + (ti * 8 + 4 <= s.tex.length ? String.format("%08x", i32(s.tex, ti * 8)) : "OUT")
+                        + " sha" + si + "=" + (si * 8 + 4 <= s.sha.length ? String.format("%08x", i32(s.sha, si * 8)) : "OUT"));
+                }
             if (!s.name.contains("TIRE")) continue;
             float[] lo = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE}, hi = {-Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
             for (double[] t : solidTriangles(s))
