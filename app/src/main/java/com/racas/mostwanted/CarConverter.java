@@ -677,7 +677,7 @@ final class CarConverter {
     }
 
     private static final int MAX_GROUP_INDICES = 0xFFFC, MAX_GROUP_VERTICES = 0xFFF0;
-    private static final int MAX_SOLID_VERTICES = 60000;  // the solid's count is 16 bits too
+    private static final int MAX_SOLID_VERTICES = 65000;  // the solid's count is 16 bits too
 
     // a group's flag 0x100 gives it the environment's reflection on the Xbox; the PC takes that from the shader, and mods' tools
     // leave the bit off (every mod's paint was 0x14080, the disc's 0x14180: no reflection). It goes by the shader, as on every
