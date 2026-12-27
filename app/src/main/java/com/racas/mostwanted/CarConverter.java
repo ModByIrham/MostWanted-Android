@@ -804,7 +804,7 @@ final class CarConverter {
     // about its whole file. PC mods often repeat their best model at every LOD: those lower LODs are thinned to their share,
     // and only a car over this limit has its best models cut
     private static final double[] LOD_SHARE = {1, 0.12, 0.04, 0.015};  // of the part's best, by LODs below it: the player sees the best
-    private static final long MAX_GEOMETRY = 12L << 20;
+    private static final long MAX_GEOMETRY = 24L << 20;
     private static final int VERTEX = 32;  // pos, uv, normal
 
     private static long solidBytes(Solid s) {
