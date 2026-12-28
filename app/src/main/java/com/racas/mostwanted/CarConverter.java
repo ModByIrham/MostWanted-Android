@@ -1347,17 +1347,19 @@ final class CarConverter {
         if (solids.isEmpty()) return;
         for (Solid s : solids)
             if (s.groups == null || s.ib == null || s.vb.size() != s.ngroups || s.groups.length != s.ngroups * 96) return;
-        boolean merged = mergeAttachments(solids, log);
-        merged |= mergeStaticParts(solids, log);
-        merged |= moveMarkersToBase(solids, log);
-        merged |= fixBrakeLights(solids);
+        boolean mAttach = mergeAttachments(solids, log);
+        boolean mStatic = mergeStaticParts(solids, log);
+        boolean mMarker = moveMarkersToBase(solids, log);
+        boolean mBrake = fixBrakeLights(solids);
+        boolean merged = mAttach | mStatic | mMarker | mBrake;
+        log.accept("diag fit merged attach=" + mAttach + " static=" + mStatic + " marker=" + mMarker + " brake=" + mBrake);
         for (Solid s : solids)
             if (s.name.endsWith("_B"))
                 for (Solid x : solids)
                     if (x.name.length() == s.name.length() && x.name.startsWith(s.name.substring(0, s.name.length() - 1)) && x.verts != s.verts) { merged = true; log.accept("diag verts mismatch " + s.name + " v" + s.verts + " vs " + x.name + " v" + x.verts); }
         for (Solid s : solids)
             if ((s.name.contains("TIRE") || s.name.contains("WHEEL")) && s.head != null && s.head.length >= 0xA0
-                    && f32(s.head, 0x30) - f32(s.head, 0x20) > 0.4f) merged = true;
+                    && f32(s.head, 0x30) - f32(s.head, 0x20) > 0.4f) { merged = true; log.accept("diag wheel bounds " + s.name + " dx=" + (f32(s.head, 0x30) - f32(s.head, 0x20))); }
         if (!merged && geometry.length() <= MAX_GEOMETRY + (64L << 10)) return;
         reduceLods(solids, log);
         fillWheelLods(solids, log);
