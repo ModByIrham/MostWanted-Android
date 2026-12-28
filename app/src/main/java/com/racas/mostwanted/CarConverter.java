@@ -1357,7 +1357,7 @@ final class CarConverter {
             if (s.name.endsWith("_B"))
                 for (Solid x : solids)
                     if (x.name.length() == s.name.length() && x.name.startsWith(s.name.substring(0, s.name.length() - 1)) && x.verts != s.verts) { merged = true; log.accept("diag verts mismatch " + s.name + " v" + s.verts + " vs " + x.name + " v" + x.verts); }
-        if (!merged && geometry.length() <= MAX_GEOMETRY + (64L << 10)) return;
+        if (!merged) return;
         reduceLods(solids, log);
         fillWheelLods(solids, log);
         // tightenWheelBounds(solids, log); // off: culler hook handles disappearing wheels, tight bounds made tires huge
