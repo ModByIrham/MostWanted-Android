@@ -1354,7 +1354,7 @@ final class CarConverter {
         for (Solid s : solids)
             if (s.name.endsWith("_B"))
                 for (Solid x : solids)
-                    if (x.name.startsWith(s.name.substring(0, s.name.length() - 1)) && x.verts != s.verts) { merged = true; log.accept("diag verts mismatch " + s.name + " v" + s.verts + " vs " + x.name + " v" + x.verts); }
+                    if (x.name.length() == s.name.length() && x.name.startsWith(s.name.substring(0, s.name.length() - 1)) && x.verts != s.verts) { merged = true; log.accept("diag verts mismatch " + s.name + " v" + s.verts + " vs " + x.name + " v" + x.verts); }
         for (Solid s : solids)
             if ((s.name.contains("TIRE") || s.name.contains("WHEEL")) && s.head != null && s.head.length >= 0xA0
                     && f32(s.head, 0x30) - f32(s.head, 0x20) > 0.4f) merged = true;
