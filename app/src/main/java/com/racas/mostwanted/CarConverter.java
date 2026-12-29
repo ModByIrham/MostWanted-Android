@@ -67,7 +67,7 @@ final class CarConverter {
     // one car, converted; its big files are on the storage once kept
     static final class Package {
         String car, title, manufacturer;
-        byte[] geometry, textures, script, logo, collision, makeLogo, sound;
+        byte[] geometry, textures, script, logo, collision, makeLogo, sound, modelParts;
         String soundName;  // script and logo may be null
         int logoWidth, logoHeight, logoFormat, makeLogoWidth, makeLogoHeight, makeLogoFormat;
     }
@@ -76,7 +76,7 @@ final class CarConverter {
     static final class Kept {
         String car, title, manufacturer;
         File geometry, textures;
-        byte[] script, logo, collision, makeLogo, sound;
+        byte[] script, logo, collision, makeLogo, sound, modelParts;
         String soundName;
         int logoWidth, logoHeight, logoFormat, makeLogoWidth, makeLogoHeight, makeLogoFormat;
     }
@@ -88,7 +88,7 @@ final class CarConverter {
 
     private static final Pattern WANTED = Pattern.compile(
             "(.*/)?([^/]+/(geometry|textures)\\.bin|[^/]*cartypeinfo[^/]*"
-            + "|[^/]*secondary_logo[^/]*|[^/]*manufacturer[^/]*|[^/]*\\.nfsms)");
+            + "|[^/]*secondary_logo[^/]*|[^/]*manufacturer[^/]*|[^/]*\\.nfsms|dbmodelparts/[^/]*\\.bin)");
 
     // an archive's files worth keeping for convert, its paths with / in them
     static boolean wanted(String path) {
@@ -2764,6 +2764,155 @@ final class CarConverter {
         return out;
     }
 
+
+    // DBModelParts as Binary reads it (Nikki): collection name, part count, then per part attribute count, label, debug name,
+    // group byte, upgrade u16, lod struct, attributes. Attribute kind: 0 boolean byte, 1 raw i32, 2 key string, 3 string
+    private static final Map<Integer, Integer> ATTRIB_        m.put(0x03B83203,0); m.put(0x039DD714,0); m.put(0x70FBB1E4,0); m.put(0x545C3440,0); m.put(0x6BFA56DA,0); m.put(0xCDAB2874,0);
+        m.put(0x6B66D0E0,0); m.put(0x7C811574,0); m.put(0x0D128B87,0); m.put(0x3DA5ADAC,0); m.put(0x6AB42ADF,0); m.put(0xC1A84E52,0);
+        m.put(0x09163F9F,0); m.put(0x09163FA0,0); m.put(0x87557E1E,0); m.put(0x6509EC92,0); m.put(0x721AFF7C,0); m.put(0xF7933C86,0);
+        m.put(0xF7934315,0); m.put(0xF7934316,0); m.put(0xF9661A07,0); m.put(0x1BC91595,0); m.put(0x1BC91597,0); m.put(0x1BC91598,0);
+        m.put(0x1BC9159A,0); m.put(0x1BC9159B,0); m.put(0x1BC915B5,0); m.put(0x1BC915BD,0); m.put(0x6DB4AF51,0); m.put(0x02800544,1);
+        m.put(0x7822E22B,1); m.put(0x7822F337,1); m.put(0x78230E71,1); m.put(0x06159D55,1); m.put(0x0615AE61,1); m.put(0x0615C99B,1);
+        m.put(0x9A9B6DDC,1); m.put(0xA0773FA5,1); m.put(0xD90271FB,1); m.put(0xD902763C,1); m.put(0xD9027A7D,1); m.put(0xD9027EBE,1);
+        m.put(0xFD35FE70,3); m.put(0x7D65A926,3); m.put(0x46B79643,3); m.put(0xFE613B98,1); m.put(0xBB318B8F,1); m.put(0x9239CF16,1);
+        m.put(0x10CB799D,1); m.put(0x000004B8,2); m.put(0x00194031,2); m.put(0x00194032,2); m.put(0x00194033,2); m.put(0x00194034,2);
+        m.put(0x00194035,2); m.put(0x00194036,2); m.put(0x00194037,2); m.put(0x00194038,2); m.put(0x0019CBC0,2); m.put(0x001CAD5A,2);
+        m.put(0x03B16390,2); m.put(0x7AED5629,2); m.put(0xF073C523,2); m.put(0xF073C524,2); m.put(0x0D4B85C7,2); m.put(0xEBB03E66,2);
+        m.put(0xEDB20048,2); m.put(0xBCADE4C3,2); m.put(0x8C185134,2); m.put(0xE80A3B62,2); m.put(0x4732DA07,2); m.put(0xD68A7BAB,2);
+        m.put(0x10C98090,2); m.put(0xEDBF864E,2); m.put(0x8E73B5DC,2); m.put(0x931FF82E,2); m.put(0x29008B14,2); m.put(0x6223C6F9,2);
+        m.put(0x65F58556,2); m.put(0xB5548ED7,2); m.put(0x04B39858,2); m.put(0x5412A1D9,2); m.put(0x6BA02C05,2); m.put(0x900449D3,2);
+        m.put(0x956326AF,2); m.put(0x0000D99A,1); m.put(0x001C0D0C,1); m.put(0x00136707,1); m.put(0x026E1AC5,1); m.put(0x02DDC8F0,1);
+        m.put(0x02DAAB07,1); m.put(0x02804819,1); m.put(0x50317397,1); m.put(0x5E96E722,1); m.put(0xD90F9423,1); m.put(0x368A1A6A,1);
+        m.put(0x07C4C1D7,1); m.put(0x311151F8,1); m.put(0x38A30E75,1); m.put(0x00BA7DC0,1); m.put(0x796C0CB0,1); m.put(0x564B8CB6,1);
+        m.put(0xA77BDCFA,1); m.put(0x7D29CF3E,1); m.put(0x48620C16,1); m.put(0x1B0EA1A9,1); m.put(0xEB0101E2,1); m.put(0xCE7D8DB5,1);
+        m.put(0xC9818DFC,1); m.put(0x6212682B,1); m.put(0x2850A03B,1); m.put(0x927097F6,1); m.put(0x643DABEB,1); = attribTypes();
+    private static Map<Integer, Integer> attribTypes() {
+        Map<Integer, Integer> m = new HashMap<>();
+        m.put(0x03B83203,0); m.put(0x039DD714,0); m.put(0x70FBB1E4,0); m.put(0x545C3440,0); m.put(0x6BFA56DA,0); m.put(0xCDAB2874,0);
+        m.put(0x6B66D0E0,0); m.put(0x7C811574,0); m.put(0x0D128B87,0); m.put(0x3DA5ADAC,0); m.put(0x6AB42ADF,0); m.put(0xC1A84E52,0);
+        m.put(0x09163F9F,0); m.put(0x09163FA0,0); m.put(0x87557E1E,0); m.put(0x6509EC92,0); m.put(0x721AFF7C,0); m.put(0xF7933C86,0);
+        m.put(0xF7934315,0); m.put(0xF7934316,0); m.put(0xF9661A07,0); m.put(0x1BC91595,0); m.put(0x1BC91597,0); m.put(0x1BC91598,0);
+        m.put(0x1BC9159A,0); m.put(0x1BC9159B,0); m.put(0x1BC915B5,0); m.put(0x1BC915BD,0); m.put(0x6DB4AF51,0); m.put(0x02800544,1);
+        m.put(0x7822E22B,1); m.put(0x7822F337,1); m.put(0x78230E71,1); m.put(0x06159D55,1); m.put(0x0615AE61,1); m.put(0x0615C99B,1);
+        m.put(0x9A9B6DDC,1); m.put(0xA0773FA5,1); m.put(0xD90271FB,1); m.put(0xD902763C,1); m.put(0xD9027A7D,1); m.put(0xD9027EBE,1);
+        m.put(0xFD35FE70,3); m.put(0x7D65A926,3); m.put(0x46B79643,3); m.put(0xFE613B98,1); m.put(0xBB318B8F,1); m.put(0x9239CF16,1);
+        m.put(0x10CB799D,1); m.put(0x000004B8,2); m.put(0x00194031,2); m.put(0x00194032,2); m.put(0x00194033,2); m.put(0x00194034,2);
+        m.put(0x00194035,2); m.put(0x00194036,2); m.put(0x00194037,2); m.put(0x00194038,2); m.put(0x0019CBC0,2); m.put(0x001CAD5A,2);
+        m.put(0x03B16390,2); m.put(0x7AED5629,2); m.put(0xF073C523,2); m.put(0xF073C524,2); m.put(0x0D4B85C7,2); m.put(0xEBB03E66,2);
+        m.put(0xEDB20048,2); m.put(0xBCADE4C3,2); m.put(0x8C185134,2); m.put(0xE80A3B62,2); m.put(0x4732DA07,2); m.put(0xD68A7BAB,2);
+        m.put(0x10C98090,2); m.put(0xEDBF864E,2); m.put(0x8E73B5DC,2); m.put(0x931FF82E,2); m.put(0x29008B14,2); m.put(0x6223C6F9,2);
+        m.put(0x65F58556,2); m.put(0xB5548ED7,2); m.put(0x04B39858,2); m.put(0x5412A1D9,2); m.put(0x6BA02C05,2); m.put(0x900449D3,2);
+        m.put(0x956326AF,2); m.put(0x0000D99A,1); m.put(0x001C0D0C,1); m.put(0x00136707,1); m.put(0x026E1AC5,1); m.put(0x02DDC8F0,1);
+        m.put(0x02DAAB07,1); m.put(0x02804819,1); m.put(0x50317397,1); m.put(0x5E96E722,1); m.put(0xD90F9423,1); m.put(0x368A1A6A,1);
+        m.put(0x07C4C1D7,1); m.put(0x311151F8,1); m.put(0x38A30E75,1); m.put(0x00BA7DC0,1); m.put(0x796C0CB0,1); m.put(0x564B8CB6,1);
+        m.put(0xA77BDCFA,1); m.put(0x7D29CF3E,1); m.put(0x48620C16,1); m.put(0x1B0EA1A9,1); m.put(0xEB0101E2,1); m.put(0xCE7D8DB5,1);
+        m.put(0xC9818DFC,1); m.put(0x6212682B,1); m.put(0x2850A03B,1); m.put(0x927097F6,1); m.put(0x643DABEB,1);
+        return m;
+    }
+    private static final class MPart {
+        String label, debug, concat;
+        int group, upgrade;
+        boolean hasStruct, templated, concatExists;
+        String[] geo = new String[5];
+        boolean[] geoExists = new boolean[5];
+        List<int[]> attribs = new ArrayList<>();      // key, kind, raw value; kind 3/4: index into strings, 4 is two strings
+        List<String> strings = new ArrayList<>();
+    }
+    private static final class MParts {
+        List<MPart> parts = new ArrayList<>();
+        List<Object[]> customs = new ArrayList<>();   // name, key, type
+    }
+    private static String mStr(byte[] d, int[] p) throws Failure {
+        int e = p[0];
+        while (e < d.length && d[e] != 0) e++;
+        if (e >= d.length) throw new Failure(Failure.Reason.UNSUPPORTED, "model parts string runs off");
+        String v = latin(d, p[0], e - p[0]);
+        p[0] = e + 1;
+        return v;
+    }
+    private static int mI32(byte[] d, int[] p) throws Failure {
+        if (p[0] + 4 > d.length) throw new Failure(Failure.Reason.UNSUPPORTED, "model parts runs off");
+        int v = i32(d, p[0]); p[0] += 4; return v;
+    }
+    private static MParts parseModelParts(byte[] d, String car) throws Failure {
+        byte[] want = cat(latin(car), new byte[1]);
+        int at = -1;
+        for (int i = 0; i + want.length <= d.length && at < 0; i++) {
+            boolean eq = true;
+            for (int j = 0; j < want.length; j++) if (d[i + j] != want[j]) { eq = false; break; }
+            if (eq) at = i;
+        }
+        if (at < 0) throw new Failure(Failure.Reason.UNSUPPORTED, "no " + car + " in its model parts");
+        int[] p = {at};
+        mStr(d, p);
+        int count = mI32(d, p);
+        if (count < 1 || count > 300) throw new Failure(Failure.Reason.UNSUPPORTED, "model parts count " + count);
+        MParts out = new MParts();
+        for (int n = 0; n < count; n++) {
+            MPart part = new MPart();
+            int na = mI32(d, p);
+            part.label = mStr(d, p);
+            part.debug = mStr(d, p);
+            if (p[0] + 4 > d.length) throw new Failure(Failure.Reason.UNSUPPORTED, "model parts runs off");
+            part.group = d[p[0]++] & 255;
+            part.upgrade = u16(d, p[0]); p[0] += 2;
+            part.hasStruct = d[p[0]++] != 0;
+            if (part.hasStruct) {
+                part.templated = d[p[0]++] != 0;
+                part.concatExists = d[p[0]++] != 0;
+                if (part.concatExists) part.concat = mStr(d, p);
+                for (int i = 0; i < 5; i++) part.geoExists[i] = d[p[0]++] != 0;
+                for (int i = 0; i < 5; i++) if (part.geoExists[i]) part.geo[i] = mStr(d, p);
+            }
+            for (int a = 0; a < na; a++) {
+                int key = mI32(d, p);
+                Integer kind = ATTRIB_        m.put(0x03B83203,0); m.put(0x039DD714,0); m.put(0x70FBB1E4,0); m.put(0x545C3440,0); m.put(0x6BFA56DA,0); m.put(0xCDAB2874,0);
+        m.put(0x6B66D0E0,0); m.put(0x7C811574,0); m.put(0x0D128B87,0); m.put(0x3DA5ADAC,0); m.put(0x6AB42ADF,0); m.put(0xC1A84E52,0);
+        m.put(0x09163F9F,0); m.put(0x09163FA0,0); m.put(0x87557E1E,0); m.put(0x6509EC92,0); m.put(0x721AFF7C,0); m.put(0xF7933C86,0);
+        m.put(0xF7934315,0); m.put(0xF7934316,0); m.put(0xF9661A07,0); m.put(0x1BC91595,0); m.put(0x1BC91597,0); m.put(0x1BC91598,0);
+        m.put(0x1BC9159A,0); m.put(0x1BC9159B,0); m.put(0x1BC915B5,0); m.put(0x1BC915BD,0); m.put(0x6DB4AF51,0); m.put(0x02800544,1);
+        m.put(0x7822E22B,1); m.put(0x7822F337,1); m.put(0x78230E71,1); m.put(0x06159D55,1); m.put(0x0615AE61,1); m.put(0x0615C99B,1);
+        m.put(0x9A9B6DDC,1); m.put(0xA0773FA5,1); m.put(0xD90271FB,1); m.put(0xD902763C,1); m.put(0xD9027A7D,1); m.put(0xD9027EBE,1);
+        m.put(0xFD35FE70,3); m.put(0x7D65A926,3); m.put(0x46B79643,3); m.put(0xFE613B98,1); m.put(0xBB318B8F,1); m.put(0x9239CF16,1);
+        m.put(0x10CB799D,1); m.put(0x000004B8,2); m.put(0x00194031,2); m.put(0x00194032,2); m.put(0x00194033,2); m.put(0x00194034,2);
+        m.put(0x00194035,2); m.put(0x00194036,2); m.put(0x00194037,2); m.put(0x00194038,2); m.put(0x0019CBC0,2); m.put(0x001CAD5A,2);
+        m.put(0x03B16390,2); m.put(0x7AED5629,2); m.put(0xF073C523,2); m.put(0xF073C524,2); m.put(0x0D4B85C7,2); m.put(0xEBB03E66,2);
+        m.put(0xEDB20048,2); m.put(0xBCADE4C3,2); m.put(0x8C185134,2); m.put(0xE80A3B62,2); m.put(0x4732DA07,2); m.put(0xD68A7BAB,2);
+        m.put(0x10C98090,2); m.put(0xEDBF864E,2); m.put(0x8E73B5DC,2); m.put(0x931FF82E,2); m.put(0x29008B14,2); m.put(0x6223C6F9,2);
+        m.put(0x65F58556,2); m.put(0xB5548ED7,2); m.put(0x04B39858,2); m.put(0x5412A1D9,2); m.put(0x6BA02C05,2); m.put(0x900449D3,2);
+        m.put(0x956326AF,2); m.put(0x0000D99A,1); m.put(0x001C0D0C,1); m.put(0x00136707,1); m.put(0x026E1AC5,1); m.put(0x02DDC8F0,1);
+        m.put(0x02DAAB07,1); m.put(0x02804819,1); m.put(0x50317397,1); m.put(0x5E96E722,1); m.put(0xD90F9423,1); m.put(0x368A1A6A,1);
+        m.put(0x07C4C1D7,1); m.put(0x311151F8,1); m.put(0x38A30E75,1); m.put(0x00BA7DC0,1); m.put(0x796C0CB0,1); m.put(0x564B8CB6,1);
+        m.put(0xA77BDCFA,1); m.put(0x7D29CF3E,1); m.put(0x48620C16,1); m.put(0x1B0EA1A9,1); m.put(0xEB0101E2,1); m.put(0xCE7D8DB5,1);
+        m.put(0xC9818DFC,1); m.put(0x6212682B,1); m.put(0x2850A03B,1); m.put(0x927097F6,1); m.put(0x643DABEB,1);.get(key);
+                if (kind == null) {  // a custom attribute: name, type, value as CustomAttribute serializes it
+                    String name = mStr(d, p);
+                    int type = mI32(d, p);
+                    out.customs.add(new Object[]{name, key, type});
+                    kind = type == 1 ? 0 : type == 8 ? 2 : type == 4 ? 3 : type == 5 ? 4 : 1;
+                }
+                int value = 0;
+                if (kind == 0) value = d[p[0]++] != 0 ? 1 : 0;
+                else if (kind == 1) value = mI32(d, p);
+                else if (kind == 2) value = bhash(mStr(d, p));
+                else if (kind == 3) {
+                    boolean ex = d[p[0]++] != 0;
+                    value = part.strings.size();
+                    part.strings.add(ex ? mStr(d, p) : null);
+                } else {
+                    boolean e1 = d[p[0]++] != 0, e2 = d[p[0]++] != 0;
+                    value = part.strings.size();
+                    part.strings.add(e1 ? mStr(d, p) : null);
+                    part.strings.add(e2 ? mStr(d, p) : null);
+                }
+                part.attribs.add(new int[]{key, kind, value});
+            }
+            out.parts.add(part);
+        }
+        if (p[0] != d.length) throw new Failure(Failure.Reason.UNSUPPORTED, "model parts left " + (d.length - p[0]) + " bytes");
+        return out;
+    }
+
     // what is added to a chunk is a multiple of 0x80, to keep the alignment of what follows it (textures, on 0x80). From the
     // file's end to its start, so the offsets stay good
     private static byte[] patchGlobal(byte[] gIn, List<Kept> cars, Consumer<String> log) throws Failure {
@@ -2806,34 +2955,131 @@ final class CarConverter {
         g = insert(g, end, added.bytes());
         put32(g, o - 4, s + added.n);
 
-        // the template's parts again for each, under a new index in the parts' car table
-        int[] tab = sub.get(0x3460B), parts = sub.get(0x34604), head = sub.get(0x34603);
-        int carCount = tab[1] / 4, rows = parts[1] / 14, template = -1;
-        for (int i = 0; i < carCount; i++)
-            if (i32(g, tab[2] + i * 4) == bhash(TEMPLATE_PARTS)) template = i;
-        if (template < 0) throw new Failure(Failure.Reason.UNSUPPORTED, "no " + TEMPLATE_PARTS + " in the parts' car table");
-        if (carCount + cars.size() > 255) throw new Failure(Failure.Reason.UNSUPPORTED, "too many cars for the parts' table");
-        Buf run = new Buf();
-        for (int i = 0; i < rows; i++)
-            if ((g[parts[2] + i * 14 + 7] & 255) == template) run.add(g, parts[2] + i * 14, 14);
-        byte[] one = run.bytes();
-        hideExtraParts(g, sub, one, log);
-        Buf newRows = new Buf(), newHashes = new Buf();
-        for (int i = 0; i < cars.size(); i++) {
-            byte[] mine = one.clone();
-            for (int r = 0; r < mine.length; r += 14) mine[r + 7] = (byte) (carCount + i);
-            newRows.add(mine);
-            newHashes.add(ints(bhash(cars.get(i).car)));
+// the car's own parts from its DBModelParts, as Binary assembles them, added to each table; a car without
+// one gets the template's parts again under a new index in the parts' car table
+int[] tab = sub.get(0x3460B), parts = sub.get(0x34604), head = sub.get(0x34603);
+int carCount = tab[1] / 4, rows = parts[1] / 14, template = -1;
+for (int i = 0; i < carCount; i++)
+    if (i32(g, tab[2] + i * 4) == bhash(TEMPLATE_PARTS)) template = i;
+if (template < 0) throw new Failure(Failure.Reason.UNSUPPORTED, "no " + TEMPLATE_PARTS + " in the parts' car table");
+if (carCount + cars.size() > 255) throw new Failure(Failure.Reason.UNSUPPORTED, "too many cars for the parts' table");
+Buf run = new Buf();
+for (int i = 0; i < rows; i++)
+    if ((g[parts[2] + i * 14 + 7] & 255) == template) run.add(g, parts[2] + i * 14, 14);
+byte[] one = run.bytes();
+hideExtraParts(g, sub, one, log);
+int[] stringsC = sub.get(0x34606), attribsC = sub.get(0x34605), offsetsC = sub.get(0x3460C),
+        structsC = sub.get(0x3460A), customC = sub.get(0x3460D);
+Buf newRows = new Buf(), newHashes = new Buf(), addStrings = new Buf(), addAttribs = new Buf(),
+        addOffsets = new Buf(), addStructs = new Buf(), addCustom = new Buf();
+Map<String, Integer> stringAt = new HashMap<>();
+List<int[]> newAttribList = new ArrayList<>();
+List<byte[]> newStructList = new ArrayList<>();
+int partRows = 0;
+for (int i = 0; i < cars.size(); i++) {
+    Kept car = cars.get(i);
+    newHashes.add(ints(bhash(car.car)));
+    MParts mp = null;
+    if (car.modelParts != null && stringsC != null && attribsC != null && offsetsC != null && structsC != null) {
+        try { mp = parseModelParts(car.modelParts, car.car); }
+        catch (Failure f) { log.accept("model parts " + car.car + ": " + f.getMessage() + ", template parts instead"); }
+    }
+    if (mp == null) {
+        byte[] mine = one.clone();
+        for (int r = 0; r < mine.length; r += 14) mine[r + 7] = (byte) (carCount + i);
+        newRows.add(mine);
+        partRows += mine.length / 14;
+        continue;
+    }
+    log.accept("model parts " + car.car + ": " + mp.parts.size() + " parts of its own");
+    for (Object[] c : mp.customs) {
+        if (customC == null) continue;
+        boolean seen = false;
+        int at = customC[2] + 4, stop = customC[2] + customC[1];
+        while (at < stop && g[at] != 0) {
+            int e = at; while (e < stop && g[e] != 0) e++;
+            if (e + 8 <= stop && i32(g, e + 1) == (Integer) c[1]) seen = true;
+            at = e + 9;
         }
-        int grown = newRows.n + newHashes.n, pad = align(grown, 0x80) - grown;
-        newRows.zeros(pad);
-        g = insert(g, parts[2] + rows * 14, newRows.bytes());
-        put32(g, parts[2] - 4, parts[1] + newRows.n);
-        g = insert(g, tab[2] + tab[1], newHashes.bytes());
-        put32(g, tab[2] - 4, tab[1] + newHashes.n);
-        put32(g, partsChunk[2] - 4, partsChunk[1] + newRows.n + newHashes.n);
-        put32(g, head[2] + 0x28, carCount + cars.size());
-        put32(g, head[2] + 0x38, rows + cars.size() * (one.length / 14));
+        if (!seen) {
+            addCustom.add(cat(latin((String) c[0]), new byte[1], ints((Integer) c[1], (Integer) c[2])));
+            put32(g, customC[2], i32(g, customC[2]) + 1);
+        }
+    }
+    for (int n = 0; n < mp.parts.size(); n++) {
+        MPart part = mp.parts.get(n);
+        byte[] row = new byte[14];
+        put32(row, 0, bhash(part.label));
+        row[4] = (byte) part.group;
+        put16(row, 5, part.upgrade);
+        row[7] = (byte) (carCount + i);
+        put16(row, 8, stringOffset(g, stringsC, addStrings, stringAt, part.debug));
+        if (part.attribs.isEmpty()) put16(row, 10, 0xFFFF);
+        else {
+            Buf entry = new Buf();
+            entry.add(new byte[]{(byte) part.attribs.size(), 0});
+            for (int[] a : part.attribs) {
+                int value = a[2];
+                if (a[1] == 3) {
+                    String v = part.strings.get(a[2]);
+                    value = v == null ? -1 : stringOffset(g, stringsC, addStrings, stringAt, v);
+                } else if (a[1] == 4) {
+                    String v1 = part.strings.get(a[2]), v2 = part.strings.get(a[2] + 1);
+                    value = (v1 == null ? 0xFFFF : stringOffset(g, stringsC, addStrings, stringAt, v1))
+                            | (v2 == null ? 0xFFFF : stringOffset(g, stringsC, addStrings, stringAt, v2)) << 16;
+                }
+                int index = attribIndex(g, attribsC, addAttribs, newAttribList, a[0], value);
+                entry.add(new byte[]{(byte) index, (byte) (index >> 8)});
+            }
+            put16(row, 10, (offsetsC[1] + addOffsets.n) / 2);
+            addOffsets.add(entry.bytes());
+        }
+        if (!part.hasStruct) put16(row, 12, 0xFFFF);
+        else {
+            byte[] st = new byte[24];
+            if (part.templated) {
+                put16(st, 0, 1);
+                put16(st, 2, part.concatExists
+                        ? stringOffset(g, stringsC, addStrings, stringAt, part.concat == null ? "" : part.concat) : 0xFFFF);
+                for (int l = 0; l < 5; l++)
+                    put32(st, 4 + l * 4, part.geoExists[l]
+                            ? stringOffset(g, stringsC, addStrings, stringAt, part.geo[l] == null ? "" : part.geo[l]) : -1);
+            } else {
+                put32(st, 0, 0xFFFF0000);
+                for (int l = 0; l < 5; l++)
+                    put32(st, 4 + l * 4, part.geoExists[l] ? bhash(part.geo[l]) : -1);
+            }
+            put16(row, 12, structIndex(g, structsC, addStructs, newStructList, st));
+        }
+        newRows.add(row);
+        partRows++;
+    }
+}
+int grown = newRows.n + newHashes.n + addStrings.n + addAttribs.n + addOffsets.n + addStructs.n + addCustom.n;
+newRows.zeros(align(grown, 0x80) - grown);
+// sizes and counts first, in place; then the additions from the file's end to its start, so offsets stay good
+int[][] addTo = {{0x34604, newRows.n}, {0x3460B, newHashes.n}, {0x34606, addStrings.n},
+        {0x34605, addAttribs.n}, {0x3460C, addOffsets.n}, {0x3460A, addStructs.n}, {0x3460D, addCustom.n}};
+Buf[] addBuf = {newRows, newHashes, addStrings, addAttribs, addOffsets, addStructs, addCustom};
+int total = 0;
+for (int[] a : addTo) {
+    int[] c = sub.get(a[0]);
+    if (c != null && a[1] > 0) { put32(g, c[2] - 4, c[1] + a[1]); total += a[1]; }
+}
+put32(g, partsChunk[2] - 4, partsChunk[1] + total);
+put32(g, head[2] + 0x20, i32(g, head[2] + 0x20) + newAttribList.size());
+put32(g, head[2] + 0x28, carCount + cars.size());
+put32(g, head[2] + 0x30, i32(g, head[2] + 0x30) + newStructList.size());
+put32(g, head[2] + 0x38, rows + partRows);
+Integer[] order = {0, 1, 2, 3, 4, 5, 6};
+Arrays.sort(order, (x, y) -> {
+    int[] cx = sub.get(addTo[x][0]), cy = sub.get(addTo[y][0]);
+    return Integer.compare(cy == null ? -1 : cy[2], cx == null ? -1 : cx[2]);
+});
+for (int o : order) {
+    int[] c = sub.get(addTo[o][0]);
+    if (c != null && addTo[o][1] > 0) g = insert(g, c[2] + c[1], addBuf[o].bytes());
+}
 
         // the car types: an empty one for 84, the "no car" answer, then the add-ons
         int rowsAt = types[2] + 8;
@@ -2859,6 +3105,37 @@ final class CarConverter {
         return g;
     }
 
+
+    // a string added to the parts' string table, its place in fours; the empty string is already at 1
+    private static int stringOffset(byte[] g, int[] stringsC, Buf add, Map<String, Integer> at, String v) {
+        if (v == null || v.isEmpty()) return 1;
+        Integer seen = at.get(v);
+        if (seen != null) return seen;
+        while ((stringsC[1] + add.n) % 4 != 0) add.zeros(1);
+        int offset = (stringsC[1] + add.n) / 4;
+        add.add(cat(latin(v), new byte[1]));
+        while ((stringsC[1] + add.n) % 4 != 0) add.zeros(1);
+        at.put(v, offset);
+        return offset;
+    }
+    private static int attribIndex(byte[] g, int[] attribsC, Buf add, List<int[]> added, int key, int value) {
+        for (int i = 0; i + 8 <= attribsC[1]; i += 8)
+            if (i32(g, attribsC[2] + i) == key && i32(g, attribsC[2] + i + 4) == value) return i / 8;
+        for (int i = 0; i < added.size(); i++)
+            if (added.get(i)[0] == key && added.get(i)[1] == value) return attribsC[1] / 8 + i;
+        added.add(new int[]{key, value});
+        add.add(ints(key, value));
+        return attribsC[1] / 8 + added.size() - 1;
+    }
+    private static int structIndex(byte[] g, int[] structsC, Buf add, List<byte[]> added, byte[] st) {
+        for (int i = 0; i + 24 <= structsC[1]; i += 24)
+            if (Arrays.equals(Arrays.copyOfRange(g, structsC[2] + i, structsC[2] + i + 24), st)) return i / 24;
+        for (int i = 0; i < added.size(); i++)
+            if (Arrays.equals(added.get(i), st)) return structsC[1] / 24 + i;
+        added.add(st);
+        add.add(st);
+        return structsC[1] / 24 + added.size() - 1;
+    }
     private static final Pattern EXTRA_PART = Pattern.compile("_KIT0[1-9]|_STYLE\\d\\d");
 
     // the mod has one body: other kits' and hoods' parts name models it does not have. Slot 0xFF is no slot: the records
@@ -3100,6 +3377,8 @@ final class CarConverter {
             log.accept("sound: " + pack.soundName + " " + pack.sound.length + " bytes");
         }
         for (String k : mod.keySet()) if (k.toLowerCase(Locale.ROOT).endsWith("_collisions")) pack.collision = mod.get(k);
+        String mp = findFile(mod, "dbmodelparts/" + Pattern.quote(car) + "\\.bin");
+        if (mp != null) { pack.modelParts = mod.get(mp); log.accept("model parts: " + mp + " " + pack.modelParts.length + " bytes"); }
         pack.title = titleCase(car);
         // the name from the strings an installer adds: english.end's first, then any other .end (a repack's own script).
         // With no CarTypeInfo, the string's make is the car's too
