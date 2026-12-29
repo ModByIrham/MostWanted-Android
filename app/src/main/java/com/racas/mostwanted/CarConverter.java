@@ -2767,25 +2767,7 @@ final class CarConverter {
 
     // DBModelParts as Binary reads it (Nikki): collection name, part count, then per part attribute count, label, debug name,
     // group byte, upgrade u16, lod struct, attributes. Attribute kind: 0 boolean byte, 1 raw i32, 2 key string, 3 string
-    private static final Map<Integer, Integer> ATTRIB_        m.put(0x03B83203,0); m.put(0x039DD714,0); m.put(0x70FBB1E4,0); m.put(0x545C3440,0); m.put(0x6BFA56DA,0); m.put(0xCDAB2874,0);
-        m.put(0x6B66D0E0,0); m.put(0x7C811574,0); m.put(0x0D128B87,0); m.put(0x3DA5ADAC,0); m.put(0x6AB42ADF,0); m.put(0xC1A84E52,0);
-        m.put(0x09163F9F,0); m.put(0x09163FA0,0); m.put(0x87557E1E,0); m.put(0x6509EC92,0); m.put(0x721AFF7C,0); m.put(0xF7933C86,0);
-        m.put(0xF7934315,0); m.put(0xF7934316,0); m.put(0xF9661A07,0); m.put(0x1BC91595,0); m.put(0x1BC91597,0); m.put(0x1BC91598,0);
-        m.put(0x1BC9159A,0); m.put(0x1BC9159B,0); m.put(0x1BC915B5,0); m.put(0x1BC915BD,0); m.put(0x6DB4AF51,0); m.put(0x02800544,1);
-        m.put(0x7822E22B,1); m.put(0x7822F337,1); m.put(0x78230E71,1); m.put(0x06159D55,1); m.put(0x0615AE61,1); m.put(0x0615C99B,1);
-        m.put(0x9A9B6DDC,1); m.put(0xA0773FA5,1); m.put(0xD90271FB,1); m.put(0xD902763C,1); m.put(0xD9027A7D,1); m.put(0xD9027EBE,1);
-        m.put(0xFD35FE70,3); m.put(0x7D65A926,3); m.put(0x46B79643,3); m.put(0xFE613B98,1); m.put(0xBB318B8F,1); m.put(0x9239CF16,1);
-        m.put(0x10CB799D,1); m.put(0x000004B8,2); m.put(0x00194031,2); m.put(0x00194032,2); m.put(0x00194033,2); m.put(0x00194034,2);
-        m.put(0x00194035,2); m.put(0x00194036,2); m.put(0x00194037,2); m.put(0x00194038,2); m.put(0x0019CBC0,2); m.put(0x001CAD5A,2);
-        m.put(0x03B16390,2); m.put(0x7AED5629,2); m.put(0xF073C523,2); m.put(0xF073C524,2); m.put(0x0D4B85C7,2); m.put(0xEBB03E66,2);
-        m.put(0xEDB20048,2); m.put(0xBCADE4C3,2); m.put(0x8C185134,2); m.put(0xE80A3B62,2); m.put(0x4732DA07,2); m.put(0xD68A7BAB,2);
-        m.put(0x10C98090,2); m.put(0xEDBF864E,2); m.put(0x8E73B5DC,2); m.put(0x931FF82E,2); m.put(0x29008B14,2); m.put(0x6223C6F9,2);
-        m.put(0x65F58556,2); m.put(0xB5548ED7,2); m.put(0x04B39858,2); m.put(0x5412A1D9,2); m.put(0x6BA02C05,2); m.put(0x900449D3,2);
-        m.put(0x956326AF,2); m.put(0x0000D99A,1); m.put(0x001C0D0C,1); m.put(0x00136707,1); m.put(0x026E1AC5,1); m.put(0x02DDC8F0,1);
-        m.put(0x02DAAB07,1); m.put(0x02804819,1); m.put(0x50317397,1); m.put(0x5E96E722,1); m.put(0xD90F9423,1); m.put(0x368A1A6A,1);
-        m.put(0x07C4C1D7,1); m.put(0x311151F8,1); m.put(0x38A30E75,1); m.put(0x00BA7DC0,1); m.put(0x796C0CB0,1); m.put(0x564B8CB6,1);
-        m.put(0xA77BDCFA,1); m.put(0x7D29CF3E,1); m.put(0x48620C16,1); m.put(0x1B0EA1A9,1); m.put(0xEB0101E2,1); m.put(0xCE7D8DB5,1);
-        m.put(0xC9818DFC,1); m.put(0x6212682B,1); m.put(0x2850A03B,1); m.put(0x927097F6,1); m.put(0x643DABEB,1); = attribTypes();
+    private static final Map<Integer, Integer> ATTRIB_TYPES = attribTypes();
     private static Map<Integer, Integer> attribTypes() {
         Map<Integer, Integer> m = new HashMap<>();
         m.put(0x03B83203,0); m.put(0x039DD714,0); m.put(0x70FBB1E4,0); m.put(0x545C3440,0); m.put(0x6BFA56DA,0); m.put(0xCDAB2874,0);
@@ -2866,25 +2848,7 @@ final class CarConverter {
             }
             for (int a = 0; a < na; a++) {
                 int key = mI32(d, p);
-                Integer kind = ATTRIB_        m.put(0x03B83203,0); m.put(0x039DD714,0); m.put(0x70FBB1E4,0); m.put(0x545C3440,0); m.put(0x6BFA56DA,0); m.put(0xCDAB2874,0);
-        m.put(0x6B66D0E0,0); m.put(0x7C811574,0); m.put(0x0D128B87,0); m.put(0x3DA5ADAC,0); m.put(0x6AB42ADF,0); m.put(0xC1A84E52,0);
-        m.put(0x09163F9F,0); m.put(0x09163FA0,0); m.put(0x87557E1E,0); m.put(0x6509EC92,0); m.put(0x721AFF7C,0); m.put(0xF7933C86,0);
-        m.put(0xF7934315,0); m.put(0xF7934316,0); m.put(0xF9661A07,0); m.put(0x1BC91595,0); m.put(0x1BC91597,0); m.put(0x1BC91598,0);
-        m.put(0x1BC9159A,0); m.put(0x1BC9159B,0); m.put(0x1BC915B5,0); m.put(0x1BC915BD,0); m.put(0x6DB4AF51,0); m.put(0x02800544,1);
-        m.put(0x7822E22B,1); m.put(0x7822F337,1); m.put(0x78230E71,1); m.put(0x06159D55,1); m.put(0x0615AE61,1); m.put(0x0615C99B,1);
-        m.put(0x9A9B6DDC,1); m.put(0xA0773FA5,1); m.put(0xD90271FB,1); m.put(0xD902763C,1); m.put(0xD9027A7D,1); m.put(0xD9027EBE,1);
-        m.put(0xFD35FE70,3); m.put(0x7D65A926,3); m.put(0x46B79643,3); m.put(0xFE613B98,1); m.put(0xBB318B8F,1); m.put(0x9239CF16,1);
-        m.put(0x10CB799D,1); m.put(0x000004B8,2); m.put(0x00194031,2); m.put(0x00194032,2); m.put(0x00194033,2); m.put(0x00194034,2);
-        m.put(0x00194035,2); m.put(0x00194036,2); m.put(0x00194037,2); m.put(0x00194038,2); m.put(0x0019CBC0,2); m.put(0x001CAD5A,2);
-        m.put(0x03B16390,2); m.put(0x7AED5629,2); m.put(0xF073C523,2); m.put(0xF073C524,2); m.put(0x0D4B85C7,2); m.put(0xEBB03E66,2);
-        m.put(0xEDB20048,2); m.put(0xBCADE4C3,2); m.put(0x8C185134,2); m.put(0xE80A3B62,2); m.put(0x4732DA07,2); m.put(0xD68A7BAB,2);
-        m.put(0x10C98090,2); m.put(0xEDBF864E,2); m.put(0x8E73B5DC,2); m.put(0x931FF82E,2); m.put(0x29008B14,2); m.put(0x6223C6F9,2);
-        m.put(0x65F58556,2); m.put(0xB5548ED7,2); m.put(0x04B39858,2); m.put(0x5412A1D9,2); m.put(0x6BA02C05,2); m.put(0x900449D3,2);
-        m.put(0x956326AF,2); m.put(0x0000D99A,1); m.put(0x001C0D0C,1); m.put(0x00136707,1); m.put(0x026E1AC5,1); m.put(0x02DDC8F0,1);
-        m.put(0x02DAAB07,1); m.put(0x02804819,1); m.put(0x50317397,1); m.put(0x5E96E722,1); m.put(0xD90F9423,1); m.put(0x368A1A6A,1);
-        m.put(0x07C4C1D7,1); m.put(0x311151F8,1); m.put(0x38A30E75,1); m.put(0x00BA7DC0,1); m.put(0x796C0CB0,1); m.put(0x564B8CB6,1);
-        m.put(0xA77BDCFA,1); m.put(0x7D29CF3E,1); m.put(0x48620C16,1); m.put(0x1B0EA1A9,1); m.put(0xEB0101E2,1); m.put(0xCE7D8DB5,1);
-        m.put(0xC9818DFC,1); m.put(0x6212682B,1); m.put(0x2850A03B,1); m.put(0x927097F6,1); m.put(0x643DABEB,1);.get(key);
+                Integer kind = ATTRIB_TYPES.get(key);
                 if (kind == null) {  // a custom attribute: name, type, value as CustomAttribute serializes it
                     String name = mStr(d, p);
                     int type = mI32(d, p);
