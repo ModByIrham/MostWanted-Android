@@ -3040,9 +3040,9 @@ Arrays.sort(order, (x, y) -> {
     int[] cx = sub.get(addTo[x][0]), cy = sub.get(addTo[y][0]);
     return Integer.compare(cy == null ? -1 : cy[2], cx == null ? -1 : cx[2]);
 });
-for (int o : order) {
-    int[] c = sub.get(addTo[o][0]);
-    if (c != null && addTo[o][1] > 0) g = insert(g, c[2] + c[1], addBuf[o].bytes());
+for (int ord : order) {
+    int[] c = sub.get(addTo[ord][0]);
+    if (c != null && addTo[ord][1] > 0) g = insert(g, c[2] + c[1], addBuf[ord].bytes());
 }
 
         // the car types: an empty one for 84, the "no car" answer, then the add-ons
