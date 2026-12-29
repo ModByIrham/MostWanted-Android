@@ -2925,6 +2925,7 @@ int[] tab = sub.get(0x3460B), parts = sub.get(0x34604), head = sub.get(0x34603);
 int carCount = tab[1] / 4, rows = parts[1] / 14, template = -1;
 log.accept("parts diag head attrib=" + i32(g, head[2] + 0x20) + " models=" + i32(g, head[2] + 0x28) + " structs=" + i32(g, head[2] + 0x30) + " parts=" + i32(g, head[2] + 0x38) + " tabSize=" + tab[1] + " partsSize=" + parts[1] + " strSize=" + (sub.get(0x34606)==null?-1:sub.get(0x34606)[1]) + " attrSize=" + (sub.get(0x34605)==null?-1:sub.get(0x34605)[1]) + " offSize=" + (sub.get(0x3460C)==null?-1:sub.get(0x3460C)[1]) + " structSize=" + (sub.get(0x3460A)==null?-1:sub.get(0x3460A)[1]) + " customSize=" + (sub.get(0x3460D)==null?-1:sub.get(0x3460D)[1]));
 log.accept("chunk diag typesAt=" + types[2] + " partsAt=" + partsChunk[2] + " collAt=" + collisions[2] + " partsEnd=" + (partsChunk[2]+partsChunk[1]));
+sub.entrySet().stream().sorted(java.util.Comparator.comparingInt(e -> e.getValue()[2])).forEach(e -> log.accept("child " + Integer.toHexString(e.getKey()) + " at=" + e.getValue()[2] + " size=" + e.getValue()[1]));
 for (int i = 0; i < carCount; i++)
     if (i32(g, tab[2] + i * 4) == bhash(TEMPLATE_PARTS)) template = i;
 if (template < 0) throw new Failure(Failure.Reason.UNSUPPORTED, "no " + TEMPLATE_PARTS + " in the parts' car table");
