@@ -2675,6 +2675,23 @@ final class CarConverter {
     private static void applyScript(Vault main, Vault fe, byte[] script, Consumer<String> log) {
         Map<String, Integer> skipped = new TreeMap<>();
         int done = 0;
+        // A script may offer install choices (ui_option blocks, e.g. OGVI vs VltEd vs Uninstall):
+        // run exactly one, the VltEd one when offered, its values are the ones this converter reads
+        String chosenOption = null, firstInstall = null;
+        java.util.Map<String, String> optionLabels = new java.util.HashMap<>();
+        for (String line : latin(script, 0, script.length).split("\n")) {
+            String t = line.trim();
+            Matcher om = Pattern.compile("^ui_control\\s+radiobutton\\s+\\S+\\s+(\\S+)\\s+\"(.*)\"").matcher(t);
+            if (om.find()) optionLabels.put(om.group(1), om.group(2));
+        }
+        for (java.util.Map.Entry<String, String> e : optionLabels.entrySet()) {
+            String label = e.getValue().toLowerCase(java.util.Locale.ROOT);
+            if (label.contains("vlted")) chosenOption = e.getKey();
+            else if (firstInstall == null && label.contains("install")) firstInstall = e.getKey();
+        }
+        if (chosenOption == null) chosenOption = firstInstall;
+        if (chosenOption != null) log.accept("vault: script option " + chosenOption + " (" + optionLabels.get(chosenOption) + ")");
+        String currentOption = null;
         for (String line : latin(script, 0, script.length).split("\n")) {
             String t = line.trim();
             if (t.isEmpty()) continue;
@@ -2683,6 +2700,8 @@ final class CarConverter {
                 while (tm.find()) toks.add(tm.group(1) != null ? tm.group(1) : tm.group());
                 String[] w = toks.toArray(new String[0]);
             String op = w[0], cls = w.length > 1 ? w[1] : "";
+            if (op.equals("ui_option")) { currentOption = w.length > 2 ? w[2] : null; continue; }
+            if (chosenOption != null && currentOption != null && !currentOption.equals(chosenOption)) continue;
             Vault v = cls.equals("frontend") ? fe : main;
             if (op.equals("add_node") && w.length >= 4) {
                 if (v.addNode(cls, w[2], w[3])) done++;
