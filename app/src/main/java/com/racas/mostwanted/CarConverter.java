@@ -2957,7 +2957,7 @@ for (int i = 0; i < cars.size(); i++) {
         partRows += mine.length / 14;
         continue;
     }
-    log.accept("model parts " + car.car + ": " + mp.parts.size() + " parts of its own, customs=" + mp.customs.size()); for (Object[] cu : mp.customs) log.accept("custom " + cu[0] + " key=" + Integer.toHexString((Integer) cu[1]) + " type=" + cu[2]);
+    log.accept("model parts " + car.car + ": " + mp.parts.size() + " parts of its own, customs=" + mp.customs.size()); for (MPart pt : mp.parts) log.accept("part " + pt.label + " dbg=" + pt.debug + " grp=" + pt.group + " upg=" + pt.upgrade + " struct=" + pt.hasStruct + " templ=" + pt.templated + " concat=" + pt.concat + " geoA=" + pt.geo[0] + " attribs=" + pt.attribs.size());
     for (Object[] c : mp.customs) {
         if (customC == null) continue;
         boolean seen = false;
