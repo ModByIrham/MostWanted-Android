@@ -3074,7 +3074,8 @@ for (int ord : order) {
                 int totalRows = rows + partRows;
                 Integer[] rowOrder = new Integer[totalRows];
                 for (int r2 = 0; r2 < totalRows; r2++) rowOrder[r2] = r2;
-                Arrays.sort(rowOrder, (x, y) -> Integer.compare(g[arrayAt + x * 14 + 7] & 255, g[arrayAt + y * 14 + 7] & 255));
+                final byte[] gg = g; final int aa = arrayAt;
+                Arrays.sort(rowOrder, (x, y) -> Integer.compare(gg[aa + x * 14 + 7] & 255, gg[aa + y * 14 + 7] & 255));
                 byte[] sortedRows = new byte[totalRows * 14];
                 for (int r2 = 0; r2 < totalRows; r2++) System.arraycopy(g, arrayAt + rowOrder[r2] * 14, sortedRows, r2 * 14, 14);
                 System.arraycopy(sortedRows, 0, g, arrayAt, sortedRows.length);
