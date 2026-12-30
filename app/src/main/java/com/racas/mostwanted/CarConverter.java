@@ -3567,6 +3567,7 @@ for (int ord : order) {
                 }
                 if (!v.has("pvehicle", node)) v.cloneNode("pvehicle", "gallardo", node, null);
                 if (!fe.has("frontend", node)) fe.cloneNode("frontend", "gallardo", node, null);
+                for (String pc : new String[] {"engine", "transmission", "chassis", "tires", "brakes", "induction", "rigidbodyspecs"}) if (!v.has(pc, node) && v.has(pc, "gallardo")) { v.cloneNode(pc, "gallardo", node, null); log.accept(k.car + ": " + pc + " node from gallardo"); }
                 // a copied pvehicle still names the Gallardo's: the car select then took this car for it
                 v.setValue("pvehicle", node, "frontend", 0, "Collection", node);
                 v.setModel(node, k.car);
