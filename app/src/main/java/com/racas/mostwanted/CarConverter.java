@@ -3070,7 +3070,16 @@ for (int ord : order) {
                 int slot = g[at2] & 255;
                 if (slot < totalCars) g[at2] = (byte) remap[slot];
             }
-            log.accept("models sorted, rows renumbered");
+            {
+                int totalRows = rows + partRows;
+                Integer[] rowOrder = new Integer[totalRows];
+                for (int r2 = 0; r2 < totalRows; r2++) rowOrder[r2] = r2;
+                Arrays.sort(rowOrder, (x, y) -> Integer.compare(g[arrayAt + x * 14 + 7] & 255, g[arrayAt + y * 14 + 7] & 255));
+                byte[] sortedRows = new byte[totalRows * 14];
+                for (int r2 = 0; r2 < totalRows; r2++) System.arraycopy(g, arrayAt + rowOrder[r2] * 14, sortedRows, r2 * 14, 14);
+                System.arraycopy(sortedRows, 0, g, arrayAt, sortedRows.length);
+            }
+            log.accept("models sorted, rows renumbered and grouped");
         }
 
         // the car types: an empty one for 84, the "no car" answer, then the add-ons
