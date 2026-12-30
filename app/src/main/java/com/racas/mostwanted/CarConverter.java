@@ -916,7 +916,7 @@ final class CarConverter {
         for (Solid part : new ArrayList<>(solids)) {
             if (!part.name.endsWith("_B") || part.name.contains("_BODY_")) continue;
             if (part.name.contains("TIRE") || part.name.contains("WHEEL") || part.name.contains("BRAKE")) continue;
-            if (part.name.contains("BASE") || part.name.contains("STYLE")) continue;
+            if (part.name.contains("BASE") || part.name.contains("STYLE") || part.name.contains("DAMAGE")) continue;
             int kit = part.name.indexOf("_KIT");
             if (kit < 0) continue;
             int us = part.name.indexOf('_', kit + 1);
