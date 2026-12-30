@@ -2580,8 +2580,10 @@ final class CarConverter {
                 } else if (ch[0] == fourcc("NpxE")) {
                     Buf body = new Buf();
                     body.add(ints(rows.size() + newRows.size()));
-                    for (int[] r : rows) body.add(ints(r));
-                    for (int[] r : newRows) body.add(ints(r));
+                    java.util.List<int[]> allRows = new java.util.ArrayList<>(rows);
+                    allRows.addAll(newRows);
+                    allRows.sort((a, b) -> Integer.compareUnsigned(a[0], b[0]));
+                    for (int[] r : allRows) body.add(ints(r));
                     int padFrom = ch[1] + 12 + rows.size() * 20, padN = ch[1] + ch[2] - padFrom;
                     int n = align(8 + body.n + padN, 16);
                     v.add(ints(ch[0], n)).add(body.a, 0, body.n).add(vlt, padFrom, padN).zeros(n - 8 - body.n - padN);
