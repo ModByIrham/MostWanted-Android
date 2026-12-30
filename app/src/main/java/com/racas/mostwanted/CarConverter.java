@@ -3053,12 +3053,12 @@ for (int ord : order) {
             int totalCars = carCount + cars.size();
             Integer[] slots = new Integer[totalCars];
             int[] hashes = new int[totalCars];
-            for (int i2 = 0; i2 < carCount; i2++) { slots[i2] = i2; hashes[i2] = i32(g, tab[2] + i2 * 4); }
+            int modelsAt = tab[2] + addStrings.n + addOffsets.n + addAttribs.n + addStructs.n;
+            for (int i2 = 0; i2 < carCount; i2++) { slots[i2] = i2; hashes[i2] = i32(g, modelsAt + i2 * 4); }
             for (int i2 = 0; i2 < cars.size(); i2++) { slots[carCount + i2] = carCount + i2; hashes[carCount + i2] = bhash(cars.get(i2).car); }
             Arrays.sort(slots, (x, y) -> Integer.compareUnsigned(hashes[x], hashes[y]));
             int[] remap = new int[totalCars];
             for (int i2 = 0; i2 < totalCars; i2++) remap[slots[i2]] = i2;
-            int modelsAt = tab[2] + addStrings.n + addOffsets.n + addAttribs.n + addStructs.n;
             for (int i2 = 0; i2 < totalCars; i2++) put32(g, modelsAt + i2 * 4, hashes[slots[i2]]);
             int arrayAt = parts[2] + addStrings.n + addOffsets.n + addAttribs.n + addStructs.n + newHashes.n;
             for (int r2 = 0; r2 < rows; r2++) {
