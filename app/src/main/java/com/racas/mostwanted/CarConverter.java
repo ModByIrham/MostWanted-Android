@@ -3046,7 +3046,7 @@ Arrays.sort(order, (x, y) -> {
 });
 for (int ord : order) {
     int[] c = sub.get(addTo[ord][0]);
-    if (c != null && addTo[ord][1] > 0) g = insert(g, c[2] + c[1], addBuf[ord].bytes());
+    if (c != null && addTo[ord][1] > 0) g = insert(g, c[2] + (addTo[ord][0] == 0x34604 ? rows * 14 : c[1]), addBuf[ord].bytes());
 }
         // models table is sorted by hash; appended hashes break the game's search, so sort it and renumber rows
         {
@@ -3066,7 +3066,7 @@ for (int ord : order) {
                 if (slot < totalCars) g[arrayAt + r2 * 14 + 7] = (byte) remap[slot];
             }
             for (int r2 = 0; r2 < partRows; r2++) {
-                int at2 = arrayAt + parts[1] + r2 * 14 + 7;
+                int at2 = arrayAt + rows * 14 + r2 * 14 + 7;
                 int slot = g[at2] & 255;
                 if (slot < totalCars) g[at2] = (byte) remap[slot];
             }
