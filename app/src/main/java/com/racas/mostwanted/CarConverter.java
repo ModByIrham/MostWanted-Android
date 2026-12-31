@@ -2380,6 +2380,23 @@ final class CarConverter {
             return d[2];
         }
 
+        String dumpNode(String cls, String node) {
+            Integer at = colls.get(pair(attribKey(cls), attribKey(node)));
+            if (at == null) return cls + "/" + node + " MISSING";
+            byte[] h = read(at, 32);
+            int ne = i32(h, 20), nt = i32(h, 24) & 0xFFFF;
+            StringBuilder sb = new StringBuilder();
+            sb.append(cls).append('/').append(node);
+            sb.append(String.format(" parent=%08x class=%08x ne=%d nt=%d", i32(h, 8), i32(h, 4), ne, nt));
+            int ents = at + 32 + nt * 4;
+            for (int e = 0; e < ne; e++) {
+                byte[] ent = read(ents + e * 12, 12);
+                int fk = i32(ent, 0);
+                sb.append(String.format(" [%08x %s fl=%x v=%08x]", fk, typeNames.getOrDefault(fk, "?"), u16(ent, 10), i32(ent, 4)));
+            }
+            return sb.toString();
+        }
+
         // where a field's value lives in this node; no place when only its parent has it
         Place fieldPlace(String cls, String node, String field, int index) {
             int c = attribKey(cls), fk = attribKey(field);
@@ -3022,7 +3039,20 @@ for (int i = 0; i < cars.size(); i++) {
         newRows.add(row);
         partRows++;
     }
-}
+java.util.Set<Integer> have = new java.util.HashSet<>();
+                            for (MPart pt : mp.parts) have.add((pt.group << 16) | pt.upgrade);
+                            int filled = 0;
+                            for (int r = 0; r < one.length; r += 14) {
+                                int grp = one[r + 4] & 255, upg = u16(one, r + 5);
+                                if (have.contains((grp << 16) | upg)) continue;
+                                byte[] trow = Arrays.copyOfRange(one, r, r + 14);
+                                trow[7] = (byte) (carCount + i);
+                                newRows.add(trow);
+                                partRows++;
+                                filled++;
+                            }
+                            log.accept(car.car + ": " + filled + " template parts fill empty slots");
+                        }
 int grown = newRows.n + newHashes.n + addStrings.n + addAttribs.n + addOffsets.n + addStructs.n + addCustom.n;
 newRows.zeros(align(grown, 0x80) - grown);
 // sizes and counts first, in place; then the additions from the file's end to its start, so offsets stay good
@@ -3568,6 +3598,7 @@ for (int ord : order) {
                 if (!v.has("pvehicle", node)) v.cloneNode("pvehicle", "gallardo", node, null);
                 if (!fe.has("frontend", node)) fe.cloneNode("frontend", "gallardo", node, null);
                 for (String pc : new String[] {"engine", "transmission", "chassis", "tires", "brakes", "induction", "rigidbodyspecs"}) if (!v.has(pc, node) && v.has(pc, "gallardo")) { v.cloneNode(pc, "gallardo", node, null); log.accept(k.car + ": " + pc + " node from gallardo"); }
+                for (String pc : new String[] {"pvehicle", "ecar", "frontend", "engine", "transmission", "chassis", "tires", "brakes", "induction", "rigidbodyspecs"}) log.accept("diag node " + v.dumpNode(pc, node));
                 // a copied pvehicle still names the Gallardo's: the car select then took this car for it
                 v.setValue("pvehicle", node, "frontend", 0, "Collection", node);
                 v.setModel(node, k.car);
