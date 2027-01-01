@@ -2955,7 +2955,7 @@ for (int i = 0; i < cars.size(); i++) {
         try { mp = parseModelParts(car.modelParts, car.car); }
         catch (Failure f) { log.accept("model parts " + car.car + ": " + f.getMessage() + ", template parts instead"); }
     }
-    if (mp == null) {
+    if (true) { // template only, match ybput
         byte[] mine = one.clone();
         for (int r = 0; r < mine.length; r += 14) mine[r + 7] = (byte) (carCount + i);
         newRows.add(mine);
