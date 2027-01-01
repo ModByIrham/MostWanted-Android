@@ -2336,20 +2336,6 @@ final class CarConverter {
             put32(rec, 0, attribKey(dst));
             if (parent != null) put32(rec, 8, attribKey(parent));
             java.util.Map<Integer,Integer> graftSrcs = new java.util.HashMap<>();
-            if (cls.equals("pvehicle")) for (String gn : new String[] {"rigidbodyspecs", "induction", "transmission"}) {
-                int rk = attribKey(gn); boolean has = false;
-                for (int e = 0; e < ne; e++) if (i32(rec, 32 + nt * 4 + e * 12) == rk) has = true;
-                if (!has) for (Map.Entry<Long, Integer> en : colls.entrySet()) {
-                    if ((int) (en.getKey() >> 32) != c || graftSrcs.containsKey(rk)) continue;
-                    int dat = en.getValue(); byte[] dh = read(dat, 32);
-                    int dne = i32(dh, 20), dnt = i32(dh, 24) & 0xFFFF, dents = dat + 32 + dnt * 4;
-                    for (int e = 0; e < dne; e++) if (i32(read(dents + e * 12, 4), 0) == rk) {
-                        rec = Arrays.copyOf(rec, size + 12);
-                        System.arraycopy(read(dents + e * 12, 12), 0, rec, size, 12);
-                        graftSrcs.put(rk, dents + e * 12); size += 12; ne++; put32(rec, 20, ne); break;
-                    }
-                }
-            }
             newVlt.zeros(align(newVlt.n, 8) - newVlt.n);
             int newAt = dataEnd + newVlt.n;
             int[] lf = allFix(at + 0x1C);
