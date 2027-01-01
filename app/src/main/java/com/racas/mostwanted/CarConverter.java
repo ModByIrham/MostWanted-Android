@@ -3064,7 +3064,6 @@ for (int ord : order) {
     int[] c = sub.get(addTo[ord][0]);
     if (c != null && addTo[ord][1] > 0) g = insert(g, c[2] + (addTo[ord][0] == 0x34604 ? rows * 14 : c[1]), addBuf[ord].bytes());
 }
-        }
 
         // the car types: an empty one for 84, the "no car" answer, then the add-ons
         int rowsAt = types[2] + 8;
