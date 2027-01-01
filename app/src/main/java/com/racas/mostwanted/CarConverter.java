@@ -2336,6 +2336,40 @@ final class CarConverter {
             put32(rec, 0, attribKey(dst));
             if (parent != null) put32(rec, 8, attribKey(parent));
             java.util.Map<Integer,Integer> graftSrcs = new java.util.HashMap<>();
+            if (cls.equals("pvehicle")) {
+                Integer vat = colls.get(pair(c, attribKey("viper")));
+                if (vat != null && vat != at) {
+                    byte[] vh = read(vat, 32);
+                    int vne = i32(vh, 20), vnt = i32(vh, 24) & 0xFFFF;
+                    java.util.List<byte[]> graft = new java.util.ArrayList<>();
+                    for (int e = 0; e < vne; e++) {
+                        int veAt = vat + 32 + vnt * 4 + e * 12;
+                        byte[] ve = read(veAt, 12);
+                        int fk = i32(ve, 0);
+                        boolean have = false;
+                        for (int e2 = 0; e2 < ne; e2++) if (i32(rec, 32 + nt * 4 + e2 * 12) == fk) have = true;
+                        if (have) continue;
+                        int vti = u16(ve, 8);
+                        if (vti >= vnt) continue;
+                        int th = i32(read(vat + 32 + vti * 4, 4), 0);
+                        int ti = -1;
+                        for (int t = 0; t < nt; t++) if (i32(rec, 32 + t * 4) == th) ti = t;
+                        if (ti < 0) continue;
+                        put16(ve, 8, ti);
+                        graft.add(ve);
+                        graftSrcs.put(fk, veAt);
+                    }
+                    if (!graft.isEmpty()) {
+                        byte[] nr = new byte[size + graft.size() * 12];
+                        System.arraycopy(rec, 0, nr, 0, size);
+                        for (int i = 0; i < graft.size(); i++) System.arraycopy(graft.get(i), 0, nr, size + i * 12, 12);
+                        rec = nr;
+                        ne += graft.size();
+                        size += graft.size() * 12;
+                        put32(rec, 20, ne);
+                    }
+                }
+            }
             newVlt.zeros(align(newVlt.n, 8) - newVlt.n);
             int newAt = dataEnd + newVlt.n;
             int[] lf = allFix(at + 0x1C);
@@ -2351,6 +2385,7 @@ final class CarConverter {
                 if (pf == null || (fl & 0x20) != 0 || d == null) continue;
                 Integer al = aligns.get(pair(c, fk));
                 int nv = copy(pf[3], valueSize(pf[3], d, al == null ? 4 : al));
+                if (cls.equals("pvehicle") && (fk == attribKey("induction") || fk == attribKey("engine") || fk == attribKey("transmission") || fk == attribKey("chassis") || fk == attribKey("tires") || fk == attribKey("brakes"))) put32(bin.a, nv + 4, attribKey(dst));
                 addFixVlt(new int[] {newAt + entsAt + e * 12 + 4, pf[1], pf[2], nv});
             }
             newVlt.add(rec);
@@ -2373,7 +2408,7 @@ final class CarConverter {
             int ne = i32(h, 20), nt = i32(h, 24) & 0xFFFF;
             StringBuilder sb = new StringBuilder();
             sb.append(cls).append('/').append(node);
-            sb.append(String.format(" parent=%08x class=%08x ne=%d nt=%d", i32(h, 8), i32(h, 4), ne, nt));
+            sb.append(String.format(" parent=%08x class=%08x ne=%d nt=%d types=", i32(h, 8), i32(h, 4), ne, nt)); for (int t = 0; t < nt; t++) sb.append(String.format("%08x,", i32(read(at + 32 + t * 4, 4), 0)));
             int ents = at + 32 + nt * 4;
             for (int e = 0; e < ne; e++) {
                 byte[] ent = read(ents + e * 12, 12);
