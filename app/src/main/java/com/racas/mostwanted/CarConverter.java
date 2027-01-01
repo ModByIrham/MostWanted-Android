@@ -2308,16 +2308,16 @@ final class CarConverter {
             if (has(cls, name)) return true;
             if (!classes.containsKey(c)) return false;
             if ((cls.equals("pvehicle") || cls.equals("ecar")) && has(cls, "gallardo")) { cloneNode(cls, "gallardo", name, parent); return true; }
-            Integer at = colls.get(pair(c, attribKey(parent)));
+            Integer at = parent == null ? null : colls.get(pair(c, attribKey(parent)));
             if (at == null) {
                 for (Map.Entry<Long, Integer> e : colls.entrySet()) {
                     if ((int) (e.getKey() >> 32) == c) { at = e.getValue(); break; }
                 }
             }
             if (at == null) return false;
-            if (cls.equals("engine") || cls.equals("transmission") || cls.equals("chassis") || cls.equals("tires") || cls.equals("brakes") || cls.equals("induction") || cls.equals("rigidbodyspecs")) { int best = -1; for (Map.Entry<Long, Integer> e : colls.entrySet()) { if ((int) (e.getKey() >> 32) != c) continue; int ne = i32(read(e.getValue() + 20, 4), 0);
+            if (cls.equals("engine") || cls.equals("transmission") || cls.equals("chassis") || cls.equals("tires") || cls.equals("brakes") || cls.equals("induction") || cls.equals("rigidbodyspecs")) { int best = Integer.MAX_VALUE; for (Map.Entry<Long, Integer> e : colls.entrySet()) { if ((int) (e.getKey() >> 32) != c) continue; int ne = i32(read(e.getValue() + 20, 4), 0);
                 if (cls.equals("transmission")) { int[] gd = classes.get(c).fields.get(attribKey("GEAR_RATIO")); if (gd != null && (gd[4] & 2) != 0) { int[] gf = allFix(e.getValue() + 0x1C); if (gf != null) ne = u16(bin.a, gf[3] + gd[1] + 2); } }
-                if (ne > best) { best = ne; at = e.getValue(); } } }
+                if (ne < best) { best = ne; at = e.getValue(); } } }
             cloneAt(cls, at, name, parent);
             return true;
         }
@@ -3549,6 +3549,7 @@ for (int ord : order) {
                 }
                 if (!v.has("pvehicle", node)) v.cloneNode("pvehicle", "gallardo", node, null);
                 if (!fe.has("frontend", node)) fe.cloneNode("frontend", "gallardo", node, null);
+                for (String pc : new String[] {"engine", "transmission", "chassis", "tires", "brakes"}) if (!v.has(pc, node)) v.addNode(pc, null, node);
                 for (String pc : new String[] {"pvehicle", "ecar", "frontend", "engine", "transmission", "chassis", "tires", "brakes", "induction", "rigidbodyspecs"}) log.accept("diag node " + v.dumpNode(pc, node));
                 // a copied pvehicle still names the Gallardo's: the car select then took this car for it
                 v.setValue("pvehicle", node, "frontend", 0, "Collection", node);
